@@ -19,7 +19,7 @@ After this process, I had noticed that the 2.5 million pitch dataset (all pitche
 Finally, with the new weights, the p-val between the swing decision metric and the tunneling metric was 2.2 x 10-16. The metrics output the following scatterplot:
 ![TunnelingMetric vs. SwingDecisionMetric](images/TunnelingScatterPlot.png)
 
-Notably, there seems to be a trend along the edges where extremely good tunneling leads to unexpectedly bad hitter outcomes , and extremely bad tunneling leads to unexpectedly good hitter outcomes. After taking out ±2 standard deviations, we are left with this plot, showing a trend.
+Notably, there seems to be a trend along the edges where extremely good tunneling leads to unexpectedly bad hitter outcomes, and extremely bad tunneling leads to unexpectedly good hitter outcomes. After taking out ±2 standard deviations, we are left with this plot, showing a trend.
 ![TunnelingMetric vs. SwingDecisionMetric Adjusted](images/TunnelingScatterPlotAdjusted.png)
 
 Given this, I created a chase_above_expected model, using the same methodology as the swing decision model, though used to find the hitters expected probability of chasing at a pitch. When compared to the weighted tunneling metric, in contexts where tunneling is likely intentional, the correlation between the two is relatively very strong.
@@ -30,7 +30,7 @@ Given this, I created a chase_above_expected model, using the same methodology a
 
 
 Next steps:
-I am currently working on a cv model in python which will be able to put a reliable value on where a hitter's head is in 3d space based on MLB broadcasts. Using this point, I will be able to compare the different angles the hitter percieves along the pitches path, intuitively allowing the model to perceive pitches from the same perspective as a hitter would. Using this, I want to compare the new findings to the trajctory findings in the above study.
+I am currently working on a cv model in python which will be able to put a reliable value on where a hitter's head is in 3d space based on MLB broadcasts. Using this point, I will be able to compare the different angles the hitter perceives along the pitch's path, intuitively allowing the model to perceive pitches from the same perspective as a hitter would. Using this, I want to compare the new findings to the trajectory findings in the above study.
 
 ---
 
@@ -46,7 +46,7 @@ not in this one; script names below link there.
 
 The lattice metric above integrates the 3D distance between two trajectories in
 **field coordinates**, then weights the axes x = 1.2, y = 0.4, z = 1.4. Those
-weights were fit to maximise agreement with the swing-decision metric, and they
+weights were fit to maximize agreement with the swing-decision metric, and they
 were doing a job they were never designed for: standing in for how salient
 each direction of separation is *to the hitter*. A foot of lateral separation
 at 50 ft from the plate and a foot at 10 ft are the same number in field
@@ -62,7 +62,7 @@ the two pitches subtend at the hitter's eye.**
    ([`obm_eye_point.py`](https://github.com/dcawthon2242/parachute-changeup/blob/main/baseball/obm_eye_point.py)), registered into Statcast's frame (feet,
    origin at the back tip of home plate), then adjusted per MLB batter for
    listed height ([`obm_hitter_eye_points.py`](https://github.com/dcawthon2242/parachute-changeup/blob/main/baseball/obm_hitter_eye_points.py)). Eye height tracks
-   stature at r = +0.76 and is modelled as a ratio of height; lateral and depth
+   stature at r = +0.76 and is modeled as a ratio of height; lateral and depth
    offsets showed no height relationship and are left at the lab average.
 
    | Side | Eye x (ft, MLB-adjusted) | Eye y (ft, toward mound) | Eye z (ft) |
@@ -77,7 +77,7 @@ the two pitches subtend at the hitter's eye.**
    θ(t) − ρ_A(t) − ρ_B(t). A gap ≤ 0 means the discs overlap on the retina and
    the hitter cannot separate them at all. Angular diameter also carries a
    depth cue, so two pitches at the same instant but different depths look
-   different sizes even with coincident centres.
+   different sizes even with coincident centers.
 
 3. **Break fraction.** With an acuity threshold τ = 0.05°, the metric is the
    share of the decision window (release → 150 ms before the plate) that
@@ -131,7 +131,7 @@ of separation is in [`angular_tunnel_tangible.R`](https://github.com/dcawthon224
 ### Caveat
 
 The eye point is a lab-average stance, height-adjusted, not per-pitch head
-tracking. The broadcast computer-vision head localisation described in "Next
+tracking. The broadcast computer-vision head localization described in "Next
 steps" above is still the way to turn this into a per-swing measurement; the
 rubber-position pipeline ([`baseball/rubber_*`](https://github.com/dcawthon2242/parachute-changeup/blob/main/baseball)) is the first half of that
 tooling.
@@ -139,7 +139,7 @@ tooling.
 ### Prior work this builds on
 
 The idea that tunneling has to be measured from the hitter's vantage point,
-not the centre-field camera's, comes from perception research; this branch is
+not the center-field camera's, comes from perception research; this branch is
 an implementation of it with a measured eye position and a disc model of the
 ball.
 
